@@ -89,7 +89,7 @@ def map_query_to_entities(
             if entity.title not in exclude_entity_names
         ]
 
-    # add entities in the include_entity list
+    matched_entities = matched_entities[:k]  # truncate back to k
     included_entities = []
     for entity_name in include_entity_names:
         included_entities.extend(get_entity_by_name(all_entities, entity_name))
