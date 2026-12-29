@@ -1,0 +1,4 @@
+{
+  "type": "patch",
+  "description": "Truncate mapped entities back to k after filtering oversampled vector search results in map_query_to_entities."
+}
