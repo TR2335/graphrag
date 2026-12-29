@@ -43,7 +43,28 @@ class PipelineFactory:
         method: IndexingMethod | str = IndexingMethod.Standard,
     ) -> Pipeline:
         """Create a pipeline generator."""
-        workflows = config.workflows or cls.pipelines.get(method, [])
+        if config.workflows:
+            workflows = config.workflows
+        elif method in cls.pipelines:
+            workflows = cls.pipelines[method]
+        else:
+            valid_methods = sorted(
+                str(getattr(m, "value", m)) for m in cls.pipelines
+            )
+            msg = (
+                f"Unknown pipeline method {method!r}. "
+                f"Valid methods are: {valid_methods}"
+            )
+            raise ValueError(msg)
+        unknown_workflows = [
+            name for name in workflows if name not in cls.workflows
+        ]
+        if unknown_workflows:
+            msg = (
+                f"Unknown workflow(s) {unknown_workflows}. "
+                f"Valid workflows are: {sorted(cls.workflows)}"
+            )
+            raise ValueError(msg)
         logger.info("Creating pipeline with workflows: %s", workflows)
         return Pipeline([(name, cls.workflows[name]) for name in workflows])
 
