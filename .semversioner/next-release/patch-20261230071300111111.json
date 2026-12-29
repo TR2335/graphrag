@@ -1,0 +1,4 @@
+{
+  "type": "patch",
+  "description": "Raise ValueError for unknown pipeline method or workflow instead of silently returning an empty pipeline or raising a bare KeyError."
+}
