@@ -93,17 +93,17 @@ def create_table_provider(
         from graphrag_storage.azure_cosmos_storage import AzureCosmosStorage
 
         if isinstance(storage, AzureCosmosStorage):
-            config_model.setdefault(
-                "connection_string",
-                storage._connection_string,  # noqa: SLF001
+            config_model.update({
+                "connection_string": config_model.get("connection_string") or
+                storage._connection_string}  # noqa: SLF001
             )
-            config_model.setdefault(
-                "account_url",
-                storage._cosmosdb_account_url,  # noqa: SLF001
+            config_model.update({
+                "account_url": config_model.get("account_url") or
+                storage._cosmosdb_account_url}  # noqa: SLF001
             )
-            config_model.setdefault(
-                "database_name",
-                storage._database_name,  # noqa: SLF001
+            config_model.update({
+                "database_name": config_model.get("database_name") or
+                storage._database_name}  # noqa: SLF001
             )
 
     return table_provider_factory.create(table_type, config_model)
