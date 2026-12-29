@@ -1,0 +1,4 @@
+{
+  "type": "patch",
+  "description": "Fill Cosmos DB connection credentials from storage when config fields are missing, None, or empty, keeping explicit values."
+}
